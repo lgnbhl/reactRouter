@@ -4,6 +4,7 @@ test_that("useBeforeUnload() runs the callback on beforeunload", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseBeforeUnload")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   expect_null(app$get_js("window.beforeUnloadCalls"))

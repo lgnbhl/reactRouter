@@ -4,6 +4,7 @@ test_that("Await resolves deferred loader data (selector and render paths)", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "Await")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/report'")

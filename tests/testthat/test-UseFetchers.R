@@ -4,6 +4,7 @@ test_that("useFetchers() renders when no fetchers are active", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseFetchers")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   # When no fetchers are active, useFetchers() returns an empty array.

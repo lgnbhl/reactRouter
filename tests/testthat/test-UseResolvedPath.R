@@ -4,6 +4,7 @@ test_that("useHref() and useResolvedPath() resolve paths", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseHrefResolvedPath")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/products/42'")
@@ -28,6 +29,7 @@ test_that("useHref() and useResolvedPath() honour `relative`", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseHrefResolvedPath")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/products/42'")

@@ -4,6 +4,7 @@ test_that("useMatch() renders match object or null", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseMatch")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/products/7'")

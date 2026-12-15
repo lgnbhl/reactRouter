@@ -10,6 +10,7 @@ test_that("useBlocker() renders blocker state", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseBlocker")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   # into/as/selector path: default selector = "state"

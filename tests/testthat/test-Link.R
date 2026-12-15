@@ -4,6 +4,7 @@ test_that("Link renders and routes work", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "Link")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   link_text <- app$get_text("#linkAbout")

@@ -4,6 +4,7 @@ test_that("useSearchParams() renders query parameters", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseSearchParams")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/?color=red'")
@@ -23,6 +24,7 @@ test_that("useSearchParams(single = TRUE) returns only the first value", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseSearchParams")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/?tag=a&tag=b&color=red'")
@@ -53,6 +55,7 @@ test_that("useSearchParams(defaultInit) applies defaults only for missing keys",
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseSearchParams")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   expect_equal(app$get_text("#tabDefault"), "overview")

@@ -8,6 +8,7 @@ test_that("routes with HashRouter() work", {
 
   # set up new app driver object
   app <- shinytest2::AppDriver$new(app_dir = testthat::test_path("test-apps", "HashRouter"))
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/'")

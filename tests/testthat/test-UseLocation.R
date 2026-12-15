@@ -4,6 +4,7 @@ test_that("useLocation() renders location properties", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseLocation")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/about?q=test'")

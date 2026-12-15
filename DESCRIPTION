@@ -26,7 +26,8 @@ Suggests:
     chromote (>= 0.1.1),
     shinytest2,
     dplyr,
-    muiMaterial
+    muiMaterial,
+    withr
 RoxygenNote: 7.3.3
 URL: https://felixluginbuhl.com/reactRouter/
 BugReports: https://github.com/lgnbhl/reactRouter/issues

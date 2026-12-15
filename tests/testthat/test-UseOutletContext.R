@@ -4,6 +4,7 @@ test_that("useOutletContext() reads context passed through Outlet", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseOutletContext")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   context_user <- app$get_text("#contextUser")

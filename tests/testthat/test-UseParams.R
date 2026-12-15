@@ -4,6 +4,7 @@ test_that("useParams() renders route parameters", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseParams")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/user/42'")

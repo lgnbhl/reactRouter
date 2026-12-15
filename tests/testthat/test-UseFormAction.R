@@ -4,6 +4,7 @@ test_that("useFormAction() resolves form action URLs", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseFormAction")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/products/42?q=1'")

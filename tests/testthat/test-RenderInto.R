@@ -10,6 +10,7 @@ open_list <- function() {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "RenderInto")
   )
+  withr::defer(app$stop(), envir = parent.frame())
   app$wait_for_idle()
   app$run_js("window.location.hash = '#/list?ids=a'")
   text_is(app, "plain", "srv:a", timeout = 5000)

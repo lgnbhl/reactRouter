@@ -4,6 +4,7 @@ test_that("useMatches() renders route matches array", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseMatchesActionData")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   matches_text <- app$get_text("#matchesAll")
@@ -17,6 +18,7 @@ test_that("useActionData() is null before form submission", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseMatchesActionData")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/form'")
@@ -32,6 +34,7 @@ test_that("Form submission populates useActionData()", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseMatchesActionData")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/form'")

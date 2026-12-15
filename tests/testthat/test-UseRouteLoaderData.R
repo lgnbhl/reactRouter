@@ -4,6 +4,7 @@ test_that("useRouteLoaderData() accesses parent route loader data", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseRouteLoaderData")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   app$get_js("window.location.hash = '#/child'")

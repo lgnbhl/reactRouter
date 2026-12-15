@@ -4,6 +4,7 @@ test_that("useNavigation() renders navigation state", {
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path("test-apps", "UseNavigation")
   )
+  withr::defer(app$stop())
   app$wait_for_idle()
 
   nav_state <- app$get_text("#navState")
