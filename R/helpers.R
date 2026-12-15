@@ -123,6 +123,18 @@ assertSafeRedirectTarget <- function(fn, to) {
       call. = FALSE
     )
   }
+  # Browsers strip tab/CR/LF from URLs, so "/\t/evil.com" becomes
+  # "//evil.com" (GHSA-7m2v-44vx-v55w). Reject them anywhere in `to`.
+  if (grepl("[\t\r\n]", to)) {
+    stop(
+      sprintf(
+        "%s(): refusing tab or newline characters in `to` = %s.",
+        fn,
+        deparse(to)
+      ),
+      call. = FALSE
+    )
+  }
   # Protocol-relative URLs (//host/...) inherit the page's scheme and send
   # the user off-origin. Safe by default: reject. Callers wanting a
   # cross-origin absolute URL can spell out the full https:// form.

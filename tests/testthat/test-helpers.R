@@ -21,6 +21,14 @@ test_that("redirect helpers reject protocol-relative URLs", {
   }
 })
 
+test_that("redirect helpers reject tab / newline characters", {
+  for (fn in list(redirect, replaceResponse, redirectDocument)) {
+    expect_error(fn("/\t/evil.example.com/x"), "tab or newline", fixed = TRUE)
+    expect_error(fn("/\n/evil.example.com/x"), "tab or newline", fixed = TRUE)
+    expect_error(fn("/a\r"), "tab or newline", fixed = TRUE)
+  }
+})
+
 test_that("redirect helpers reject non-character / NA / multi-element `to`", {
   for (fn in list(redirect, replaceResponse, redirectDocument)) {
     expect_error(fn(NA_character_), "must be a single, non-NA")

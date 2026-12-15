@@ -3,8 +3,9 @@
 This is a minor release. It adds two exported functions, `useBeforeUnload()`
 and `useFormAction()`, and new optional arguments to `useSearchParams()`
 (`single`, `defaultInit`), `useHref()` and `useResolvedPath()` (`relative`).
-Existing behaviour is unchanged. `inst/reactRouter/react-router-dom.js` is
-rebuilt to include the new hooks.
+Existing behaviour is unchanged. The bundled `react-router-dom` is updated
+to 7.18.4 (upstream security fixes), and `inst/reactRouter/react-router-dom.js`
+is rebuilt to include it and the new hooks.
 
 ## Test environments
 

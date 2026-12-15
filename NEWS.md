@@ -32,6 +32,21 @@
   "Combining hooks" in `vignette("advanced-hooks")`. Passing both previously
   raised an error, so existing code is unaffected.
 
+## Security
+
+* Updated the bundled `react-router-dom` from 7.18.2 to 7.18.4 and rebuilt
+  `inst/reactRouter/react-router-dom.js`. This picks up upstream fixes for
+  a ReDoS in `matchPath()`/`matchRoutes()` (GHSA-x8j4-g9rr-8j87) and an
+  open redirect via tab characters in `redirect()` (GHSA-7m2v-44vx-v55w).
+  Other advisories fixed in these releases only affect React Router's
+  server-side Framework/RSC modes, which this package does not use.
+* `redirect()`, `replaceResponse()` and `redirectDocument()` now also reject
+  targets containing tab, carriage-return or newline characters, which
+  browsers strip (turning e.g. `"/\t/evil.com"` into `"//evil.com"`).
+* Updated the JavaScript build toolchain (`webpack` 5.113.0), resolving
+  development-only Dependabot alerts in `cross-spawn`, `terser` and
+  `fast-uri`. These are not shipped in the R package.
+
 ## Minor changes
 
 * `useViewTransitionState()` and `useLinkClickHandler()` now validate

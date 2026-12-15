@@ -8,7 +8,7 @@
     "watch": "webpack --watch"
   },
   "dependencies": {
-    "react-router-dom": "7.18.2"
+    "react-router-dom": "7.18.4"
   },
   "devDependencies": {
     "webpack": "^5.106.2",
